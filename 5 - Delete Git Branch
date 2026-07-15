@@ -1,0 +1,103 @@
+echo "This is Task 5 - Delete Git Branch"
+echo "I hear and I forget. I see and I remember. I do and I understand. – Confucius"
+
+echo "The Nautilus developers are engaged in active development on one of the project repositories located at /usr/src/kodekloudrepos/demo. During testing, several test branches were created, and now they require cleanup. Here are the requirements provided to the DevOps team:
+
+
+On the Storage server in Stratos DC, delete a branch named xfusioncorp_demo from the /usr/src/kodekloudrepos/demo Git repository.
+"
+echo "[natasha@ststor01 src]$ cd kodekloudrepos/
+[natasha@ststor01 kodekloudrepos]$ ls
+demo
+[natasha@ststor01 kodekloudrepos]$ git status
+fatal: not a git repository (or any of the parent directories): .git
+[natasha@ststor01 kodekloudrepos]$ 
+[natasha@ststor01 kodekloudrepos]$ cd demo/
+[natasha@ststor01 demo]$ ls
+info.txt
+[natasha@ststor01 demo]$ git status
+fatal: detected dubious ownership in repository at '/usr/src/kodekloudrepos/demo'
+To add an exception for this directory, call:
+
+        git config --global --add safe.directory /usr/src/kodekloudrepos/demo
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ ls -la
+total 16
+drwxr-xr-x 3 root root 4096 Jul 15 08:24 .
+drwxr-xr-x 3 root root 4096 Jul 15 08:24 ..
+drwxr-xr-x 7 root root 4096 Jul 15 08:24 .git
+-rw-r--r-- 1 root root   34 Jul 15 08:24 info.txt
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ git config --global --add safe.directory /usr/src/kodekloudrepos/
+[natasha@ststor01 demo]$ git config --global --add safe.directory /usr/src/kodekloudrepos/demo/
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ ls
+info.txt
+[natasha@ststor01 demo]$ git status
+On branch xfusioncorp_demo
+nothing to commit, working tree clean
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ git branch
+  master
+* xfusioncorp_demo
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ git branch -a
+  master
+* xfusioncorp_demo
+  remotes/origin/master
+[natasha@ststor01 demo]$ git branch -r
+  origin/master
+[natasha@ststor01 demo]$ git branch -vv
+  master           e212959 [origin/master] initial commit
+* xfusioncorp_demo e212959 initial commit
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ git branch -d xfusioncorp_demo
+error: cannot delete branch 'xfusioncorp_demo' used by worktree at '/usr/src/kodekloudrepos/demo'
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ git branch -D xfusioncorp_demo
+error: cannot delete branch 'xfusioncorp_demo' used by worktree at '/usr/src/kodekloudrepos/demo'
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ sudo git branch -D xfusioncorp_demo
+error: cannot delete branch 'xfusioncorp_demo' used by worktree at '/usr/src/kodekloudrepos/demo'
+[natasha@ststor01 demo]$ 
+[natasha@ststor01 demo]$ sudo su
+[root@ststor01 demo]# 
+[root@ststor01 demo]# ls -la
+total 16
+drwxr-xr-x 3 root root 4096 Jul 15 08:24 .
+drwxr-xr-x 3 root root 4096 Jul 15 08:24 ..
+drwxr-xr-x 7 root root 4096 Jul 15 08:24 .git
+-rw-r--r-- 1 root root   34 Jul 15 08:24 info.txt
+[root@ststor01 demo]# 
+[root@ststor01 demo]# git branch
+  master
+* xfusioncorp_demo
+[root@ststor01 demo]# git branch -vv
+  master           e212959 [origin/master] initial commit
+* xfusioncorp_demo e212959 initial commit
+[root@ststor01 demo]# 
+[root@ststor01 demo]# git branch -d xfusioncorp_demo
+error: cannot delete branch 'xfusioncorp_demo' used by worktree at '/usr/src/kodekloudrepos/demo'
+[root@ststor01 demo]# 
+[root@ststor01 demo]# git checkout master
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+[root@ststor01 demo]# 
+[root@ststor01 demo]# git branch -vv
+* master           e212959 [origin/master] initial commit
+  xfusioncorp_demo e212959 initial commit
+[root@ststor01 demo]# 
+[root@ststor01 demo]# git branch -d xfusioncorp_demo
+Deleted branch xfusioncorp_demo (was e212959).
+[root@ststor01 demo]# 
+[root@ststor01 demo]# git branch -vv
+* master e212959 [origin/master] initial commit
+[root@ststor01 demo]# 
+[root@ststor01 demo]# git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+[root@ststor01 demo]# 
+[root@ststor01 demo]# "
+
